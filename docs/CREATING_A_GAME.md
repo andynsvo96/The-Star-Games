@@ -2043,6 +2043,14 @@ guidance, clocks, result reason, session wins and history. Input validates admit
 identity, color, turn, integer values, revision and legal moves. Public player
 snapshots omit profile IDs and reconnect tokens.
 
+Playing hosts likewise face their own army after every replay; Free for All
+hosts follow their current home edge, and solo Bughouse faces both host and partner.
+A public multiplayer host's **Rotate Board** cycles its display clockwise in
+90-degree steps, with White at the bottom initially. Keep this view state local
+to the host: reorder presentation cells and frame labels while retaining upright
+artwork, canonical input bindings, phone perspectives, movement phases and all
+authoritative state. The manual action is absent for a participating host.
+
 Chess uses the shared centered board composition, compact illustrated heading,
 current-game ivory ledgers, whole-panel turn glow and fitted phone board with
 bottom stats. Textured wood squares retain its sculpted ivory/ebony pieces and

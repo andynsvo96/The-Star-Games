@@ -112,6 +112,11 @@ Default keeps the wood board and royal study; Marble Court has been removed.
 Host white ghost suggestions guide phone players
 without moving their pieces. Coaching is limited to one human against the computer;
 two-phone scoring, replay color swaps and offline reconnection remain supported.
+Playing hosts and phones keep their own Chess army at the bottom after replay,
+including Free for All seat changes. A public multiplayer host starts with White
+at the bottom and can use **Rotate Board** to turn its display clockwise by 90
+degrees per press through all four sides. This cosmetic view leaves moves and
+each phone's perspective unchanged; playing hosts use automatic orientation.
 
 Chess offers **Default** and **Chibi** under **Settings > Appearance > Skin**
 in all five modes. Fantasy has been removed; earlier saved Fantasy choices fall
