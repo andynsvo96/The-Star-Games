@@ -33,15 +33,30 @@ async function protocol(url) {
 }
 
 const assertions = `
+addEventListener('unhandledrejection',event=>window.qaResult={run:Number(new URLSearchParams(location.search).get('run')),checks:0,failures:1,error:String(event.reason),stack:event.reason?.stack});
 (async () => {
 	let checks = 0;
-	const check = (ok, message) => { checks++; if (!ok) throw new Error(message); };
+	const check = (ok, message) => { checks++; window.qaProgress=message; if (!ok) throw new Error(message); };
 	const settle = async () => { for (let frame = 0; frame < 10; frame++) await new Promise(requestAnimationFrame); };
 	const board = document.querySelector('#board'), replay = document.querySelector('#replay');
 	const footer = document.querySelector('.game-board-stats'), status = document.querySelector('#status');
 	const count = Number(new URLSearchParams(location.search).get('seats'));
 	const presentation = new URLSearchParams(location.search).get('cards');
 	const run = Number(new URLSearchParams(location.search).get('run'));
+	const diceElement=document.createElement('div');document.body.append(diceElement);
+	const dice=new StarGamesDiceRoll(diceElement), mediaReduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+	const roll={revision:1,active:true,elapsed:.12,duration:1.05,rolls:[{start:0,duration:1.05,dice:[3,5]}]};
+	dice.update(roll,{dice:[3,5]});
+	check(diceElement.dataset.rolling===String(!mediaReduced)&&diceElement.children.length===2,'Public dice animate accepted host rolls and respect device reduced motion');
+	const nodes=[...diceElement.children];await new Promise(r=>setTimeout(r,65));
+	dice.update({...roll,elapsed:.2},{dice:[3,5],paused:true});
+	const pose=nodes[0].style.transform;await new Promise(r=>setTimeout(r,65));
+	check(nodes[0].style.transform===pose&&nodes.every((node,index)=>node===diceElement.children[index]),'Pausing and duplicate syncs preserve dice controls and the host timeline');
+	dice.update({...roll,active:false,elapsed:1.05},{dice:[3,5]});
+	check(diceElement.dataset.rolling==='false'&&diceElement.getAttribute('aria-label').includes('total 8')&&nodes[0].dataset.value==='3'&&nodes[1].dataset.value==='5','Settled reconnects show the exact accepted dice without replay');
+	dice.update({...roll,revision:2,elapsed:0},{dice:[3,5],reduced:true});
+	check(diceElement.dataset.rolling==='false'&&nodes[1].dataset.value==='5','Host reduced motion also settles dice immediately');
+	dice.destroy();diceElement.remove();
 	const captureCue = document.createElement('span'); captureCue.className = 'game-capture-ring'; captureCue.setAttribute('aria-hidden','true'); captureCue.hidden = true; board.append(captureCue);
 	check(getComputedStyle(captureCue).display === 'none', 'Capture cues can be hidden without changing the board');
 	captureCue.hidden = false;
@@ -402,13 +417,16 @@ try {
 			run++;
 			await page.send('Page.navigate', {url:`http://127.0.0.1:${server.address().port}/?cards=${cards}&seats=${seats}&run=${run}`});
 			let result;
-			for (let attempt = 0; attempt < 120; attempt++) {
+			for (let attempt = 0; attempt < 300; attempt++) {
 				await delay(50);
 				const reply = await page.send('Runtime.evaluate', {expression:'window.qaResult', returnByValue:true});
 				result = reply.result.value;
 				if (result?.run === run) break;
 			}
-			if (result?.run !== run) throw new Error(name + ': assertions did not finish');
+			if (result?.run !== run) {
+				const detail=await page.send('Runtime.evaluate',{expression:'JSON.stringify({result:window.qaResult,progress:window.qaProgress,ready:document.readyState})',returnByValue:true});
+				throw new Error(name + ': assertions did not finish: '+detail.result.value);
+			}
 			checks += result.checks;
 			failures += result.failures;
 			observedGrowth ||= result.longFooterHeight > result.footerHeight + 1;

@@ -73,6 +73,11 @@
   // Optional coin/token formatting; omit the options for default dollar cash.
   const exampleMoney = new StarGamesMoneyEffect(() => null, {amountPrefix:'', amountBadge:false, showTransfers:false, resolveFontSize:()=>parseFloat(getComputedStyle(exampleCard).fontSize), resolveFont:()=>getComputedStyle(exampleCard).font});
   exampleMoney.update({revision: 0, money: [], active: false});
+  // Public dice resume the host timeline on refresh, without generating values.
+  const exampleDice = new StarGamesDiceRoll(document.getElementById('example-dice'));
+  exampleDice.update({revision:0, active:false, elapsed:1.05, duration:1.05,
+    rolls:[{start:0, duration:1.05, dice:[3,5]}]}, {dice:[3,5], reduced:true});
+  window.addEventListener('pagehide', () => exampleDice.destroy(), {once:true});
   new StarGamesDragScroll(exampleCard);
   // For a virtual card fan, optional getOffset/setOffset callbacks use pixels;
   // isEnabled, onStart and onEnd retain the module's movement/input locks.

@@ -358,6 +358,55 @@
       if(!this.paused)this.frame=requestAnimationFrame(()=>this.tick());
     }
   };
+  // Public dice use the host's existing roll timeline; this component never rolls game values.
+  global.StarGamesDiceRoll = class {
+    constructor(element) {
+      this.element = element; this.frame = 0; this.event = null; this.clock = 0;
+      this.element.classList.add('game-dice-roll'); this.element.setAttribute('role', 'img');
+      this.dice = [0, 1].map(() => {
+        const die = document.createElement('span'); die.className = 'game-die'; die.setAttribute('aria-hidden', 'true');
+        for (const [x, y] of [[50,50],[25,25],[75,75],[75,25],[25,75],[25,50],[75,50]]) {
+          const pip = document.createElement('i'); pip.style.left = x+'%'; pip.style.top = y+'%'; die.append(pip);
+        }
+        element.append(die); return die;
+      });
+      this.preference = matchMedia('(prefers-reduced-motion: reduce)');
+      this.onPreference = () => this.update(this.event, {dice:this.values, paused:this.paused, reduced:this.hostReduced});
+      this.preference.addEventListener('change', this.onPreference);
+    }
+    elapsed() { return (this.event?.elapsed || 0) + (this.event?.active && !this.paused ? (performance.now()-this.clock)/1000 : 0); }
+    update(event, {dice = [0,0], paused = false, reduced = false} = {}) {
+      cancelAnimationFrame(this.frame);
+      const elapsed = event?.revision === this.event?.revision ? Math.max(event?.elapsed || 0, this.elapsed()) : event?.elapsed || 0;
+      this.event = event ? {...event, elapsed} : null; this.values = dice; this.paused = paused;
+      this.hostReduced = reduced; this.clock = performance.now(); this.tick();
+    }
+    tick() {
+      cancelAnimationFrame(this.frame);
+      const event = this.event, reduced = this.hostReduced || this.preference.matches;
+      const time = event?.active && !reduced ? this.elapsed() : event?.duration || 0;
+      const rolls = event?.rolls || [], roll = rolls.findLast(item => time >= item.start);
+      const progress = roll ? Math.max(0, Math.min(1, (time-roll.start)/roll.duration)) : 1;
+      const rolling = !!(event?.active && roll && progress < 1 && !reduced);
+      const values = roll?.dice || this.values || [0,0];
+      this.element.hidden = !values.every(value => Number.isInteger(value) && value >= 1 && value <= 6);
+      this.element.dataset.rolling = String(rolling);
+      this.element.setAttribute('aria-label', rolling ? 'Rolling dice' : `Dice: ${values[0]} and ${values[1]}, total ${values[0]+values[1]}`);
+      this.dice.forEach((die, index) => {
+        const value = rolling ? 1 + ((Math.floor((time-roll.start)*20)+index*3)%6) : values[index];
+        die.dataset.value = String(value);
+        [...die.children].forEach((pip, spot) => pip.hidden = !(spot === 0 ? value%2 === 1 : spot < 3 ? value >= 2 : spot < 5 ? value >= 4 : value === 6));
+        const decay = 1-progress;
+        const angle = rolling ? Math.sin(progress*Math.PI*6+index)*.65*decay : index ? .14 : -.12;
+        const x = rolling ? Math.sin(progress*Math.PI*8+index)*15.7*decay : 0;
+        const y = (index ? 14.5 : 0) - (rolling ? Math.abs(Math.sin(progress*Math.PI*4))*42.2*decay : 0);
+        die.style.transform = `translate(${x}%,${y}%) rotate(${angle}rad)`;
+      });
+      if (!this.paused && !reduced && !document.hidden && event?.active && rolls.some(item => time < item.start+item.duration)) this.frame = requestAnimationFrame(() => this.tick());
+    }
+    clear() { cancelAnimationFrame(this.frame); this.event = null; this.element.hidden = true; this.element.dataset.rolling = 'false'; }
+    destroy() { this.clear(); this.preference.removeEventListener('change', this.onPreference); }
+  };
   // Public money feedback shares host timing; resolving a hidden name returns null.
   global.StarGamesMoneyEffect = class {
     constructor(resolve, {amountPrefix = '$', icon = '/ui/playful/table-cash.svg', amountBadge = true, showTransfers = true, changePlacement = 'vertical', resolveFontSize = null, resolveFont = null} = {}) {

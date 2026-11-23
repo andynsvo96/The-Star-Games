@@ -75,9 +75,9 @@ support dragging a piece as well as selecting and placing it. Chinese Checkers
 phones tap to move and use the shared CATAN camera to drag/pinch/scroll the map.
 Host help sits beside Settings, above larger centered boards.
 Player counter groups are centered; every mode uses individually themed player
-panels with a breathing turn glow on host and phones, with a static reduced-motion
-highlight. Chinese Checkers gives each player a separate frame. All modes
-use larger illustrated phone titles and centered boards. Phone Help sits at the
+panels with a breathing turn glow on the host. Phones highlight only their own
+name during their turn. Chinese Checkers gives each player a separate frame.
+All modes use larger illustrated phone titles and centered boards. Phone Help sits at the
 upper right; Enlarge and its dialogs are removed in every mode. Chinese Checkers
 zooms directly across the screen, with fixed-size input targets and a fitted
 starting view. Short landscape puts stats beside the board.
@@ -93,7 +93,7 @@ player retains control. Pauses freeze the preview and reconnect restores it.
 Chess now uses a larger centered wood board, compact current-game player panels,
 turn glows, drag/tap controls and illustrated help/promotion choices on host and
 phones. Results show round statistics with View Board and one Play Again.
-Grouped Settings pauses play and offers clock presets and one Guided gameplay
+Grouped Settings keeps play running and offers clock presets and one Guided gameplay
 switch for move guides, coordinates and last-move highlights. Coral crossed-swords
 cues identify pieces with a legal optional capture; selecting one marks the
 opposing pieces it can take. **Tutorial**
@@ -115,7 +115,8 @@ two-phone scoring, replay color swaps and offline reconnection remain supported.
 Playing hosts and phones keep their own Chess army at the bottom after replay,
 including Free for All seat changes. A public multiplayer host starts with White
 at the bottom and can use **Rotate Board** to turn its display clockwise by 90
-degrees per press through all four sides. This cosmetic view leaves moves and
+degrees per press through all four sides with an animated turn. Reduced motion
+changes the view immediately. This cosmetic view leaves moves and
 each phone's perspective unchanged; playing hosts use automatic orientation.
 
 Chess offers **Default** and **Chibi** under **Settings > Appearance > Skin**

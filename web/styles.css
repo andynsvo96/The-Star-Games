@@ -228,6 +228,10 @@ button:disabled { opacity: .45; cursor: default; }
 .game-score-card img { display: block; width: 70px; height: 75px; margin: auto; }
 .game-score-card p { margin: .5rem 0; font-weight: 800; }
 .game-score-card .is-active-player, .game-session-score .is-active-player { text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+/* Finite public dice feedback; the caller supplies accepted values and timing. */
+.game-dice-roll { display:flex; align-items:center; justify-content:center; gap:24px; min-height:116px; padding:12px; box-sizing:border-box; pointer-events:none; }
+.game-die { display:block; position:relative; flex:0 0 64px; width:64px; height:64px; border:2px solid #c0b59c; border-radius:11px; background:linear-gradient(135deg,#fffef6,#eee9d8); box-shadow:3px 7px 0 #a9b6b2,4px 8px 0 1px #7d938e,6px 14px 13px #000b1c66,inset 0 3px 1px #fff; }
+.game-die i { position:absolute; display:block; width:14%; height:14%; border-radius:50%; background:#15282b; box-shadow:0 1px 0 1px #a1aba1; transform:translate(-50%,-50%); }
 .game-session-score { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem .75rem; align-items: center; text-align: left; font-size: 1rem; }
 .game-session-score p { margin: 0; overflow-wrap: anywhere; }
 .game-session-score output { font-size: 1rem; white-space: nowrap; font-variant-numeric: tabular-nums; }

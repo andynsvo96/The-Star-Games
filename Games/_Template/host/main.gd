@@ -47,6 +47,13 @@ func _ready() -> void:
 	character_example.custom_minimum_size = Vector2(112, 168)
 	screen.content.add_child(character_example)
 	character_example.hide()
+	# A public board can apply its next view orientation, then play a cosmetic
+	# quarter-turn. Supply inner piece visuals so they stay upright. Finish before
+	# a real move/reflow/reset; never include this view animation in gameplay locks.
+	var rotation_example := GameBoardRotation.new()
+	add_child(rotation_example)
+	rotation_example.configure(character_example)
+	# rotation_example.play(session.reduced_motion)
 	# "studio" selects shared ivory/walnut controls, serif type and teal actions.
 	# Module artwork may frame any shared card without replacing its controls:
 	# screen.add_card(layout.sidebar, "framed", RuntimeAssets.texture(panel_path)).

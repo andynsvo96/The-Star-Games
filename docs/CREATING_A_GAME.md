@@ -421,6 +421,9 @@ and settings freeze while a seated human is disconnected. Replay retains the lin
 Wall previews are presentation-only: host snapshots expose legal anchors and
 orientations. Phones rotate their own starting edge to the bottom, rotating wall
 geometry too without rotating authoritative indexes or orientations.
+Public hosts offer **Rotate Board**, an animated clockwise quarter-turn with
+upright pawns. Reduced motion switches immediately. Phones keep their own view;
+canonical wall anchors, moves and session state remain unchanged.
 Holding a wall junction for 450 ms rotates its preview without placing it.
 A separate tap previews a wall; Rotate and keyboard R remain alternatives.
 Dragging, cancellation, page hiding, reconnects and changed turns cancel holds.
@@ -1871,7 +1874,9 @@ endpoints of the previous real move, including Alquerque's translucent squares.
 It is independent of guidance and updates host and phones without restarting a
 board or changing its revision. Snapshots include `last_move_indicator`.
 Every mode uses individually themed player panels with a breathing turn glow on
-the host and phones; Chinese Checkers separates each player's progress card.
+the host. Phones highlight only their own name during their turn; complete stats
+panels and opposing names do not receive turn highlights. Chinese Checkers
+separates each player's progress card.
 
 Multiplayer hosts can manually guide the current human phone seat by clicking a
 legal source and then a legal destination. Public `host_guide:{from,to,seat,key,path,piece}`
@@ -2043,17 +2048,29 @@ guidance, clocks, result reason, session wins and history. Input validates admit
 identity, color, turn, integer values, revision and legal moves. Public player
 snapshots omit profile IDs and reconnect tokens.
 
+`GameBoardRotation.configure(surface, pieces, lettering)` supports a cosmetic
+host quarter-turn after applying the final presentation orientation. Call
+`play(reduced_motion)` to turn the board artwork into place while keeping
+supplied inner pieces upright and fading frame lettering back in. Corners stay
+inside the fitted square, and zoomed map pivots are restored on finish. It preserves
+layout positions and authoritative state. Call `finish()` before accepted
+movement, reset or exit; resizing also settles it. Use `busy` only for host view
+controls, never for phone gameplay locks. The template has a hidden example.
+
 Playing hosts likewise face their own army after every replay; Free for All
 hosts follow their current home edge, and solo Bughouse faces both host and partner.
 A public multiplayer host's **Rotate Board** cycles its display clockwise in
-90-degree steps, with White at the bottom initially. Keep this view state local
+90-degree animated steps, with White at the bottom initially. Reduced motion
+switches immediately. Keep this view state local
 to the host: reorder presentation cells and frame labels while retaining upright
 artwork, canonical input bindings, phone perspectives, movement phases and all
 authoritative state. The manual action is absent for a participating host.
 
 Chess uses the shared centered board composition, compact illustrated heading,
-current-game ivory ledgers, whole-panel turn glow and fitted phone board with
-bottom stats. Textured wood squares retain its sculpted ivory/ebony pieces and
+current-game ivory ledgers, host panel turn glow and fitted phone board with
+bottom stats. Phones highlight only their own name during their turn, without
+highlighting complete stats panels or opposing names.
+Textured wood squares retain its sculpted ivory/ebony pieces and
 royal study. Panels show names, White/Black identity, six remaining-piece counts,
 check/disconnect feedback and optional clocks, without session win boxes,
 Untimed or the ordinary top status banner. Phones use `game-dense-counters` to
@@ -2072,8 +2089,9 @@ safety and planning are separate from the six piece-movement lessons. An adjacen
 **×** closes the guide. Every illustration has an independent looping move
 demonstration with movement paths and tap-to-pause playback. Lesson text stays
 fixed, and reduced motion retains an annotated static diagram.
-Settings and host Help
-pause input, AI, clocks, duration, movement and sounds; phone Help is local.
+Settings keeps input, AI, clocks, duration, movement and sounds running while
+the host edits preferences. Host Help and Coach retain their pause policy;
+phone Help is local.
 Session & History, move-history, draw-claim/offer and resignation controls remain
 omitted. The internal move history still supports clocks and draw detection.
 
@@ -2091,7 +2109,7 @@ preserves the board, clocks and revision. Coordinates use flat inlay lettering
 in the frame's material channel, without badges, borders or text shadows.
 The clock is off by default and starts after the first legal move. It uses host
 monotonic time, keeps running through promotion and computer thinking, and
-freezes on host Settings/Help or any admitted-player disconnect. Browser
+freezes on host Help/Coach or any admitted-player disconnect. Browser
 countdown interpolation is display-only; the host alone decides timeout results.
 
 Rules follow the [FIDE Laws of Chess](https://handbook.fide.com/chapter/e012023)
@@ -3259,8 +3277,19 @@ callbacks, or browser `resolveFontSize(seat)` and `resolveFont(seat)` constructo
 options. Return the visible amount label's font size and font (browser computed
 CSS `font`). Re-resolve its rectangle and typography after responsive layout.
 The defaults retain the original typography, badges and flights.
+
+`StarGamesDiceRoll(element)` in `/card-ui.js` shows shared shaded dice from public
+host timing. Call `update(motion, {dice, paused, reduced})`, where `motion` carries
+`revision`, `active`, `elapsed`, `duration` and `rolls:[{start,duration,dice}]`.
+Accepted values remain host-owned. Duplicate syncs retain elapsed progress,
+reconnection restores the current roll or settled result, and reduced motion
+shows final values immediately. Call `clear()` when hidden/disconnected and
+`destroy()` on exit. The template includes a hidden browser example.
+
 Classic sequences this with module-owned dice, token hops, chest and jail artwork
 and shared `GameCardMotion`/`GameCardEffect`; all cues use the host Effects bus.
+Classic phones omit the name strip below the title, use “Your turn” for their own
+ordinary turn, and show the same accepted dice roll as the host.
 
 `GameCard` / `StarGamesCard` accept optional JSON-safe `deed_state` metadata:
 `{area:[x,y,width,height], rows:[{label,value,active}], accent, badge, icon}`.
