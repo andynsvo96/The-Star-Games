@@ -808,7 +808,7 @@ may instead use `add_social_layout` for a wide public area and permanent history
 keep layout positioning inside the shared helper.
 Equal side columns preserve the board's center; narrow screens stack playfield,
 scoreboard, then history. The template demonstrates this layout.
-Tic Tac Toe, Four in a Row, Chess, regular Checkers, Chinese Checkers and
+Tic Tac Toe, Connect Four, Chess, regular Checkers, Chinese Checkers and
 Quoridor omit Session/History buttons while retaining their authoritative totals.
 Their host Settings uses `add_corner_details(["SETTINGS"], Callable(), false,
 false, false, true, true)` to dock beside music and open a centered popup above
@@ -1123,8 +1123,8 @@ Godot's imported resources for offline controllers, previews and backups. Keep
 it enabled when exporting; include filters alone do not preserve imported source
 bytes. The presets also include supported image/video/audio extensions.
 
-Four in a Row also bundles its generated room and transparent title PNGs in the
-export filters. `GameScreen.add_title_art(texture, height)` is an optional
+Connect Four bundles its generated scenery and illustrated titles through the
+raw media export plugin. `GameScreen.add_title_art(texture, height)` is an optional
 illustrated heading with the existing Back to Games button kept at top left.
 It returns the `TextureRect` so live skins can replace its texture. The optional
 fifth argument, `top_aligned=true`, places the visual near the screen top while
@@ -1147,12 +1147,13 @@ wide layouts, and a short anchored suspension on stacked layouts to avoid
 crossing the playfield. The host decoration is input-transparent and follows
 the shared layout during resizing and scrolling.
 
-Four in a Row snapshots include `animating` while any host disc is falling or
-bouncing. The host rejects moves during that interval, and controllers disable
-placement until both this flag and their own queued drop animations clear.
-Movement ends after the last bounce; taps are discarded rather than delayed.
-Refresh restores static discs but retains the host lock until its completion
-snapshot arrives. Reduced motion skips local drops without bypassing host locks.
+Connect Four snapshots include `animating` while any authoritative disc effect
+is active. The host rejects moves and controllers disable placement until both
+that flag and local movement clear. This includes computer drops, spins, releases,
+and power effects. Refresh restores settled discs while honoring the host lock.
+Reduced motion skips local animation. The collection uses `settings_variants`
+and keeps Classic's stable `four-in-a-row` ID. Each mode owns its scenery,
+illustrated reference and protected Default skin.
 
 `add_score_card(parent, icon, accent, "scroll")` selects the shared parchment
 surface and ink colors. Its browser counterpart is `.game-score-card.game-scroll`
@@ -1246,7 +1247,7 @@ CSS. The fitter settles centered sizing within one frame so subsequent snapshots
 do not shift the board. Additional options/history, when exposed to controllers,
 can scroll below it. Heading and playfield size
 changes trigger resizing; the `gameboardresize` window event lets module-owned
-movement settle against the new geometry. Checkers, Four in a Row and Chess use
+movement settle against the new geometry. Checkers, Connect Four and Chess use
 this event. The template and all board games inherit the sizing automatically.
 Shared hanging scores scale text to the card width rather than splitting words.
 
@@ -3554,7 +3555,7 @@ off. Modules retain their compulsory/optional capture rules; a cue does not
 promise a favorable trade. Hidden
 host/browser template examples demonstrate the hook.
 Column landing previews ignore input and disappear while play is paused or locked.
-Four in a Row derives its ghost landing slot from the current host board. Preview
+Connect Four derives its ghost landing slot from the current host board. Preview
 events never send or queue a move; clicks during any fall or bounce stay discarded.
 
 ### Studio presentation and drawing controls

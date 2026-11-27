@@ -7,7 +7,9 @@ copy `_Template` to a lowercase game folder before customizing it.
 Keep separately packaged modes inside their menu game's folder. For example,
 `checkers/` contains `regular/`, `chinese-checkers/`, `draughts/`, and `alquerque/`;
 `chess/` contains `classic/`, `chess960/`, `crazyhouse/`, `bughouse/`, and
-`free-for-all/`; Monopoly uses `classic/` and `deal/`; Poker uses `texas-holdem/`
+`free-for-all/`. The local Connect Four collection lives in `four-in-a-row/`
+with `classic/`, `spin/`, `pop-out/`, `power-up/`, and `double-grid/`.
+Monopoly uses `classic/` and `deal/`. Poker uses `texas-holdem/`
 and `omaha/`. Shared family code/media belongs in the parent, outside removable
 mode folders. Every mode keeps its own `game.json`, `host/`, and `controller/`.
 

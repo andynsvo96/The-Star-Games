@@ -1744,7 +1744,8 @@ html:has(.game-card-reader.has-fitted-reference[open]), html:has(.game-card-read
 }
 .game-board-stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .35rem; margin: 0; min-width: 0; }
 .game-board-ui { --primary-top:#e8ce91; --primary-bottom:#d5b56e; --primary-edge:#8f672f; --primary-highlight:#fff3c655; --primary-shadow:#765125; }
-.playful-game.game-royal .game-controller.game-board-ui .game-primary { color:#302218; }
+.playful-game.game-royal .game-controller.game-board-ui .game-primary,
+.playful-game.game-admiral .game-controller.game-board-ui .game-primary:not(:disabled) { color:#302218; }
 .game-board-tools { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:6px; min-height:44px; }
 .playful-game .game-board-tools > button { flex:1 1 auto; width:auto; min-width:44px; min-height:44px; padding:6px 9px; margin:0; font-size:13px; line-height:1.15; letter-spacing:0; }
 .playful-game .game-board-tools > .game-help-button { flex:0 0 44px; width:44px; padding:0; border-radius:50%; font-size:22px; }

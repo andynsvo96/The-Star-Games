@@ -1,5 +1,9 @@
 # Board-game UI refresh
 
+This record describes an earlier artwork pass. The current Connect Four
+collection has a newer Classic presentation and four additional modes, documented
+in the [local catalog](../README.md#current-local-game-catalog).
+
 Chess, Checkers, Battleship and Four in a Row now use the approved concept direction in their playable host and offline browser views. The refresh changes scenery, title artwork and presentation; rules, scoring, opponents, timers, replay, private state and launcher navigation retain their existing behavior.
 
 | Game | Presentation | Background stem | Current title |

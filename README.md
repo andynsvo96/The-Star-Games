@@ -16,7 +16,7 @@ This public repository contains the launcher, shared host UI, browser controller
 
 ## Current local game catalog
 
-The development installation currently has 16 menu entries covering the 25 games and variants below. This list describes that local installation; these modules are not distributed in this repository.
+The development installation currently has 16 menu entries covering the games and variants below. This list describes that local installation; these modules are not distributed in this repository.
 
 | Game | Description |
 | --- | --- |
@@ -29,7 +29,7 @@ The development installation currently has 16 menu entries covering the 25 games
 | Alquerque | Capture twelve opposing pieces along a 5×5 network of points. |
 | COUP | Bluff, challenge and eliminate rival influence with 2-6 human phone players. |
 | Chess | Classic, Chess960 and Crazyhouse; four-player Bughouse and Free for All. |
-| Four in a Row | Drop discs and connect four before your opponent. |
+| Connect Four | Classic, Spin, Pop Out, Power Up, and the two-grid 4×4 for up to four players. |
 | Jeopardy | Buzz from your phone, answer aloud or type, and play editable trivia boards. |
 | Mafia | Use discussion, secret roles, and votes to uncover the Mafia. |
 | Monopoly Classic | Buy, trade, and develop properties on the original US board. |
@@ -51,7 +51,14 @@ only with **Close**. Back returns straight to Games. With 3–6 connected
 players, opening Checkers automatically selects Chinese Checkers, even when a
 two-player mode was last selected. Two-player modes stay disabled until
 the party size fits. An offline admitted member must reconnect before switching.
-Monopoly and Poker each group two variants.
+Monopoly and Poker each group two variants. Connect Four uses the same mode
+switcher as Checkers. Each mode has its own scene, board, pieces, player panels
+and illustrated help on host and phones. Classic keeps its saved preferences
+and standings. The first four modes use two seats. Three- and four-phone
+parties open 4×4, which supports lines within or across its two grids.
+One completed board gives one win, with results, session history and Play Again
+after the pieces settle. Replays rotate the starting seat. Host Settings, host
+Help and disconnects pause play.
 Draughts and Alquerque support solo, one-phone and two-phone play, with their own
 backgrounds, artwork and saved preferences. The host can switch Draughts' Flying
 Kings off as a house rule; changing it restarts the board and keeps completed wins.
@@ -172,9 +179,10 @@ on the host or browser controller. Cinematic Reveals defaults on in Table Settin
 
 Game-specific menu icons and their source artwork also remain local.
 
-The local folders now follow those menu groups: Checkers modes live inside
-`Games/checkers/`, Chess modes inside `Games/chess/`, Monopoly variants inside
-`Games/monopoly/`, and Poker variants inside `Games/poker/`. Each mode has its
+The local folders follow those menu groups. Checkers modes live inside
+`Games/checkers/`, Chess modes inside `Games/chess/`, Connect Four modes inside
+`Games/four-in-a-row/`, Monopoly variants inside `Games/monopoly/`, and Poker
+variants inside `Games/poker/`. Each mode has its
 own subfolder and manifest. Remove a mode subfolder, then restart or select
 **Scan for Games**, to grey out that mode in its chooser or host Settings.
 Restore the folder and scan to enable it again. Other modes and saved settings
