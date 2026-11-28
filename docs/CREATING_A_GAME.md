@@ -89,6 +89,8 @@ folder in the parent's `game.json`:
 
 Each child contains its own ordinary `game.json`, `host/`, and `controller/`.
 Its manifest ID must match the declaration; folder names may differ from IDs.
+Collection controls display the parent's declared mode title for both installed
+and unavailable modes.
 Folders must be distinct safe direct subfolders, without slashes, traversal or
 an underscore prefix. Only declared folders are discovered below a parent;
 artwork, archives, themes and arbitrary nested manifests are never scanned as

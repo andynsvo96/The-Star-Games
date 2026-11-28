@@ -75,6 +75,8 @@ func choices_for(collection: Dictionary) -> Array:
 		var choice := installed.duplicate(true)
 		if choice.is_empty():
 			choice = {"id": definition.id, "title": definition.title}
+		elif definition.has("folder"):
+			choice["title"] = definition.title
 		choice["available"] = not installed.is_empty()
 		result.append(choice)
 	return result

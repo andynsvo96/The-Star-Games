@@ -37,8 +37,8 @@ func module(relative: String, id: String, title: String) -> Dictionary:
 
 
 func _run() -> void:
-	var first := module("family/first", "mode-first", "First mode")
-	module("family/second", "mode-second", "Second mode")
+	var first := module("family/first", "mode-first", "Family First Edition")
+	module("family/second", "mode-second", "Family Second Edition")
 	var family := module("family", "mode-family", "Family")
 	family.game_choices = [{"id":"mode-first", "title":"First mode", "folder":"first"}, {"id":"mode-second", "title":"Second mode", "folder":"second"}]
 	family.settings_variants = true
@@ -47,6 +47,9 @@ func _run() -> void:
 	var catalog := GameCatalog.new(fixture)
 	catalog.scan()
 	check(catalog.games.size() == 3 and catalog.menu_games().size() == 1 and catalog.diagnostics.is_empty(), "Only declared direct mode folders join the catalog")
+	var installed_choices := catalog.choices_for(catalog.find_game("mode-family"))
+	check(installed_choices[0].title == "First mode" and installed_choices[1].title == "Second mode", "Installed modes display their declared collection titles")
+	check(catalog.find_game("mode-first").title == "Family First Edition" and catalog.choices_for({"game_choices": ["mode-first"]})[0].title == "Family First Edition", "Child and legacy titles retain the manifest title")
 	check(catalog.find_game("mode-first").folder == fixture.path_join("family/first"), "Stable IDs resolve to their physical nested folder")
 	check(GameCatalog.module_folder("mode-second", fixture) == fixture.path_join("family/second"), "Skin/editor discovery shares nested module paths")
 	write(fixture.path_join("family/second/theme-slots.json"), JSON.stringify({"schema_version":1,"slots":[{"id":"piece","label":"Piece","group":"Art","kind":"image","path":"Games/family/second/art/piece.svg"}]}))
@@ -99,7 +102,7 @@ func _run() -> void:
 	app.active_game.add_child(group)
 	group.add_child(control)
 	app.active_game.configure_game_mode_choice(control)
-	check(control.item_count == 2 and control.is_item_disabled(0) and not control.is_item_disabled(1) and control.selected == 1, "Settings shows the missing mode greyed out with the installed mode selected")
+	check(control.item_count == 2 and control.get_item_text(0) == "First mode" and control.get_item_text(1) == "Second mode" and control.is_item_disabled(0) and not control.is_item_disabled(1) and control.selected == 1, "Settings shows both declared titles with the missing mode disabled")
 	app.active_game.game_selected.emit("mode-first")
 	check(app.active_game_id == "mode-second", "A forged selection cannot launch a missing mode")
 	check(app.game_settings_store.load_settings("mode-family", {"gamemode":""}).gamemode == "mode-first", "Fallback preserves saved mode intent")
