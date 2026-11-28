@@ -39,7 +39,7 @@ The development installation currently has 16 menu entries covering the games an
 | Poker: Omaha | Four-card Pot-Limit Omaha High tournaments. |
 | Quoridor | Race across the board while placing walls to slow your rivals. |
 | Spyfall | Ask questions and find the spy who doesn't know the location. |
-| Tic Tac Toe | Get three in a row against a friend or computer. |
+| Tic Tac Toe | Classic, Ultimate, Sliding, Reverse, and 3D against a friend or computer. |
 | UNO | Match cards and empty your hand in Classic, Flip, or No Mercy. |
 
 Player limits and solo options vary by game. Checkers opens its last selected mode
@@ -59,6 +59,13 @@ parties open 4×4, which supports lines within or across its two grids.
 One completed board gives one win, with results, session history and Play Again
 after the pieces settle. Replays rotate the starting seat. Host Settings, host
 Help and disconnects pause play.
+
+Tic Tac Toe uses the same **Settings > Game mode** switcher and remembers the
+last selected mode. Ultimate uses nine linked mini-boards. Sliding introduces
+piece movement after placement. Reverse awards the win to the opponent of the
+player who makes three in a row. 3D uses four 4×4 layers, shown together on the
+host and selected with tabs on phones. Each mode has its own artwork.
+
 Draughts and Alquerque support solo, one-phone and two-phone play, with their own
 backgrounds, artwork and saved preferences. The host can switch Draughts' Flying
 Kings off as a house rule; changing it restarts the board and keeps completed wins.
@@ -181,7 +188,8 @@ Game-specific menu icons and their source artwork also remain local.
 
 The local folders follow those menu groups. Checkers modes live inside
 `Games/checkers/`, Chess modes inside `Games/chess/`, Connect Four modes inside
-`Games/four-in-a-row/`, Monopoly variants inside `Games/monopoly/`, and Poker
+`Games/four-in-a-row/`, Tic Tac Toe modes inside `Games/tic-tac-toe/`, Monopoly
+variants inside `Games/monopoly/`, and Poker
 variants inside `Games/poker/`. Each mode has its
 own subfolder and manifest. Remove a mode subfolder, then restart or select
 **Scan for Games**, to grey out that mode in its chooser or host Settings.
