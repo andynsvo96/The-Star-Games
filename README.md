@@ -59,6 +59,10 @@ parties open 4×4, which supports lines within or across its two grids.
 One completed board gives one win, with results, session history and Play Again
 after the pieces settle. Replays rotate the starting seat. Host Settings, host
 Help and disconnects pause play.
+Connect Four uses molded-plastic board artwork with a landing preview and one
+pointer at the aimed column. The player cards in Spin show weighted-disc
+availability. Pop Out shows discs on the board and successful pops. Power Up
+shows remaining charges.
 
 Tic Tac Toe uses the same **Settings > Game mode** switcher and remembers the
 last selected mode. Ultimate uses nine linked mini-boards. Sliding introduces
